@@ -1,0 +1,26 @@
+页面：http://localhost:9001/browser/dish-images（MinIO Console；创建第二个桶 id-cards 的 Create Bucket 弹窗，Playwright 截图 1600×900）
+
+[弹窗后的背景（部分被遮挡）]
+Object Browser
+dish-images
+Created on: Thu, Dec 17 2026 14:34:50 (GMT+8)
+Access: PUBLIC
+227.9 KiB - 2 Objects
+gongbao-chicken.jpg ...
+mapo-tofu.jpg ...
+
+[左侧导航]
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+Documentation
+License
+Sign Out
+
+[Create Bucket 弹窗]
+Create Bucket
+Bucket Name*
+id-cards
+Clear
+Create Bucket

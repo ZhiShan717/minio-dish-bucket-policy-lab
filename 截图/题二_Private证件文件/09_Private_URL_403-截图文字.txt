@@ -1,0 +1,20 @@
+浏览器窗口：Microsoft Edge，匿名直接访问 private 桶对象 URL（窗口截图 1638×1034，含标签页/地址栏）
+
+[标签页]
+localhost:9000/id-cards/sample-id-card.txt
+
+[地址栏]
+localhost:9000/id-cards/sample-id-card.txt
+
+[页面文字]
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+
+<Error>
+  <Code>AccessDenied</Code>
+  <Message>Access Denied.</Message>
+  <Key>sample-id-card.txt</Key>
+  <BucketName>id-cards</BucketName>
+  <Resource>/id-cards/sample-id-card.txt</Resource>
+  <RequestId>18F1F77E414A9EB2</RequestId>
+  <HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId>
+</Error>

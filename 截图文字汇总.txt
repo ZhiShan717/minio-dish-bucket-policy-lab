@@ -1,0 +1,266 @@
+截图文字汇总（UTF-8，可编辑）
+说明：一、为用户提供的两张题目/提交栏截图之文字提取；二、为本次 MinIO 实验 9 张截图的逐图可见文字转录。
+每张 PNG 同目录有同名“-截图文字.txt”；机器可读证据在 验证日志/verify-lab.json。
+
+======================================================================
+一、题目截图文字提取
+======================================================================
+
+【任务原图】任务原文1.png（892×241）
+1.用 Docker Compose 部署 MinIO，登录控制台建一个 dish-images 桶，上传两张菜品图片，设置为 public 策略，然后用浏览器直接通过 URL（http://localhost:9000/dish-images/xxx.jpg）访问验证。把 compose 文件和操作截图提交 Git。
+
+2.再建一个 id-cards 桶设为 private，上传一个文件，验证直接用 URL 访问会被拒绝（403）。写 100 字说明：为什么菜品图用 public、身份证用 private？提交 Git。
+
+【提交栏原图】任务原文2.png（846×415）
+MinIO 控制台建桶、上传图片与 public URL 访问验证截图（支持上传多张） *
+点击选择多张，或拖拽/粘贴多张截图
+
+private 桶直接访问被拒绝（403）截图（选交）
+点击选择多张，或拖拽/粘贴多张截图
+
+======================================================================
+二、MinIO 实验截图文字转录（按文件名顺序）
+======================================================================
+
+----------------------------------------------------------------------
+1、01_MinIO控制台登录页.png
+----------------------------------------------------------------------
+页面：http://localhost:9001/login（MinIO Console 登录页，Playwright 无头 Edge 页面截图 1600×900，仅页面内容区）
+
+[可见文字]
+High-Performance Object Store
+
+MinIO is a cloud-native object store built to run on any infrastructure - public,
+private or edge clouds. Primary use cases include data lakes, databases, AI/ML,
+SaaS applications and fast backup & recovery. MinIO is dual licensed under GNU
+AGPL v3 and commercial license. To learn more, visit www.min.io.
+
+MINIO
+OBJECT STORE
+Community Edition
+
+Login
+Username
+Password
+Login
+
+Documentation | GitHub | Support | Download
+
+----------------------------------------------------------------------
+2、02_创建dish-images桶.png
+----------------------------------------------------------------------
+页面：http://localhost:9001/browser（MinIO Console - Object Browser；创建第一个桶时的 Create Bucket 弹窗，Playwright 截图 1600×900）
+
+[侧边栏]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Documentation
+License
+Sign Out
+
+[主区域（弹窗下方背景）]
+Object Browser
+Buckets
+MinIO uses buckets to organize objects. A bucket is similar to a folder or directory in a filesystem, where each bucket can hold an arbitrary number of objects.
+To get started, Create a Bucket.
+
+[Create Bucket 弹窗]
+Create Bucket
+Bucket Name*
+dish-images
+Clear
+Create Bucket
+
+----------------------------------------------------------------------
+3、03_上传两张菜品图片.png
+----------------------------------------------------------------------
+页面：http://localhost:9001/browser/dish-images（MinIO Console；上传完成后显示 Downloads / Uploads 面板，Playwright 截图 1600×900）
+
+[左侧导航]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+Documentation
+License
+Sign Out
+
+[主区域]
+Object Browser
+dish-images
+Created on: Thu, Dec 17 2026 14:34:50 (GMT+8)
+Access: PRIVATE
+Rewind
+Refresh
+Upload
+dish-images
+Create new path
+Name
+Last Modified
+gongbao-chicken.jpg    Today, 14:36
+mapo-tofu.jpg          Today, 14:36
+
+[右上角 Downloads / Uploads 面板]
+Downloads / Uploads
+gongbao-chicken.jpg
+Bucket: dish-images
+100%
+mapo-tofu.jpg
+Bucket: dish-images
+100%
+
+----------------------------------------------------------------------
+4、04_dish-images桶_PUBLIC与对象.png
+----------------------------------------------------------------------
+页面：http://localhost:9001/browser/dish-images（政策生效后刷新；Playwright 截图 1600×900）
+
+[左侧导航]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+id-cards
+Documentation
+License
+Sign Out
+
+[主区域]
+Object Browser
+Start typing to filter objects in the bucket
+dish-images
+Created on: Thu, Dec 17 2026 14:34:50 (GMT+8)
+Access: PUBLIC
+227.9 KiB - 2 Objects
+Rewind
+Refresh
+Upload
+dish-images
+Create new path
+Name                  Last Modified       Size
+gongbao-chicken.jpg   Today, 14:36        121.7 KiB
+mapo-tofu.jpg         Today, 14:36        106.2 KiB
+
+----------------------------------------------------------------------
+5、05_Public_URL_宫保鸡丁.png
+----------------------------------------------------------------------
+浏览器窗口：Microsoft Edge，直接访问 public URL（窗口截图 1638×1034，含标签页/地址栏，图片由浏览器直接渲染）
+
+[标签页]
+gongbao-chicken.jpg (1200×800)
+
+[地址栏]
+localhost:9000/dish-images/gongbao-chicken.jpg
+
+[图片内文字]
+CAMPUS TAKEOUT  /  DISH
+仅作 MinIO 实验演示素材
+01
+宫保鸡丁
+GONGBAO CHICKEN · SPICY & SWEET
+经典川菜 · 示例菜品图
+
+----------------------------------------------------------------------
+6、06_Public_URL_麻婆豆腐.png
+----------------------------------------------------------------------
+浏览器窗口：Microsoft Edge，直接访问第二个 public URL（窗口截图 1638×1034，含标签页/地址栏，图片由浏览器直接渲染）
+
+[标签页]
+mapo-tofu.jpg (1200×800)
+
+[地址栏]
+localhost:9000/dish-images/mapo-tofu.jpg
+
+[图片内文字]
+CAMPUS TAKEOUT  /  DISH
+仅作 MinIO 实验演示素材
+02
+麻婆豆腐
+MAPO TOFU · NUMBING & HOT
+经典川菜 · 示例菜品图
+
+----------------------------------------------------------------------
+7、07_创建id-cards桶.png
+----------------------------------------------------------------------
+页面：http://localhost:9001/browser/dish-images（MinIO Console；创建第二个桶 id-cards 的 Create Bucket 弹窗，Playwright 截图 1600×900）
+
+[弹窗后的背景（部分被遮挡）]
+Object Browser
+dish-images
+Created on: Thu, Dec 17 2026 14:34:50 (GMT+8)
+Access: PUBLIC
+227.9 KiB - 2 Objects
+gongbao-chicken.jpg ...
+mapo-tofu.jpg ...
+
+[左侧导航]
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+Documentation
+License
+Sign Out
+
+[Create Bucket 弹窗]
+Create Bucket
+Bucket Name*
+id-cards
+Clear
+Create Bucket
+
+----------------------------------------------------------------------
+8、08_id-cards桶_PRIVATE与对象.png
+----------------------------------------------------------------------
+页面：http://localhost:9001/browser/id-cards（上传私有示例文件后；Playwright 截图 1600×900）
+
+[左侧导航]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+id-cards
+Documentation
+License
+Sign Out
+
+[主区域]
+Object Browser
+Start typing to filter objects in the bucket
+id-cards
+Created on: Thu, Dec 17 2026 14:41:00 (GMT+8)
+Access: PRIVATE
+Rewind
+Refresh
+Upload
+id-cards
+Create new path
+Name                  Last Modified       Size
+sample-id-card.txt    Today, 14:41        230.0 B
+
+----------------------------------------------------------------------
+9、09_Private_URL_403.png
+----------------------------------------------------------------------
+浏览器窗口：Microsoft Edge，匿名直接访问 private 桶对象 URL（窗口截图 1638×1034，含标签页/地址栏）
+
+[标签页]
+localhost:9000/id-cards/sample-id-card.txt
+
+[地址栏]
+localhost:9000/id-cards/sample-id-card.txt
+
+[页面文字]
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+
+<Error>
+  <Code>AccessDenied</Code>
+  <Message>Access Denied.</Message>
+  <Key>sample-id-card.txt</Key>
+  <BucketName>id-cards</BucketName>
+  <Resource>/id-cards/sample-id-card.txt</Resource>
+  <RequestId>18F1F77E414A9EB2</RequestId>
+  <HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId>
+</Error>
+

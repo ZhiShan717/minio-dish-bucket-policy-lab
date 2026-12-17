@@ -1,0 +1,16 @@
+HTTP/1.1 403 Forbidden
+Accept-Ranges: bytes
+Content-Length: 351
+Content-Type: application/xml
+Server: MinIO
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Vary: Accept-Encoding
+X-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+X-Amz-Request-Id: 18F1F7183E51F698
+X-Content-Type-Options: nosniff
+X-Ratelimit-Limit: 1814
+X-Ratelimit-Remaining: 1814
+X-Xss-Protection: 1; mode=block
+Date: Thu, 17 Dec 2026 06:36:49 GMT
+

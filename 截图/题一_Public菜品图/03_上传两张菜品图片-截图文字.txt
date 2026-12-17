@@ -1,0 +1,35 @@
+页面：http://localhost:9001/browser/dish-images（MinIO Console；上传完成后显示 Downloads / Uploads 面板，Playwright 截图 1600×900）
+
+[左侧导航]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+Documentation
+License
+Sign Out
+
+[主区域]
+Object Browser
+dish-images
+Created on: Thu, Dec 17 2026 14:34:50 (GMT+8)
+Access: PRIVATE
+Rewind
+Refresh
+Upload
+dish-images
+Create new path
+Name
+Last Modified
+gongbao-chicken.jpg    Today, 14:36
+mapo-tofu.jpg          Today, 14:36
+
+[右上角 Downloads / Uploads 面板]
+Downloads / Uploads
+gongbao-chicken.jpg
+Bucket: dish-images
+100%
+mapo-tofu.jpg
+Bucket: dish-images
+100%

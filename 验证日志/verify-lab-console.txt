@@ -1,0 +1,15 @@
+[PASS] MinIO 存活探针 /minio/health/live 返回 HTTP 200 :: HTTP 200
+[PASS] 匿名 GET /dish-images/gongbao-chicken.jpg 返回 HTTP 200 :: Content-Type=image/jpeg Content-Length=124643 ETag="2c5f2e241287b23d00249e70a6a6ba24"
+[PASS] gongbao-chicken.jpg 的 Content-Type 是 image/jpeg :: image/jpeg
+[PASS] gongbao-chicken.jpg 返回字节与本地原图完全一致（SHA-256） :: sha256=0225a5422e69eb2cc27787caa1e6b5ff7646ae4d5401efa6df5454137aa04b26 bytes=124643
+[PASS] 匿名 GET /dish-images/mapo-tofu.jpg 返回 HTTP 200 :: Content-Type=image/jpeg Content-Length=108742 ETag="05c2414d5286c1267043f2f020d2c89f"
+[PASS] mapo-tofu.jpg 的 Content-Type 是 image/jpeg :: image/jpeg
+[PASS] mapo-tofu.jpg 返回字节与本地原图完全一致（SHA-256） :: sha256=a8594b0fdf3eecc8b5ac6c63bca291a25be16290eee2c974a02028471056f753 bytes=108742
+[PASS] dish-images 的 public 策略允许匿名列出两个菜品对象 :: ListBucketResult 包含 gongbao-chicken.jpg 与 mapo-tofu.jpg
+[PASS] 匿名 GET /id-cards/sample-id-card.txt 返回 HTTP 403 :: Content-Type=application/xml bodyBytes=343
+[PASS] 403 响应是 S3 XML 的 AccessDenied :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>sample-id-card.txt</Key><BucketName>id-cards</BucketName><Resource>/id-cards/sample-id-card.txt</Resource><RequestId>18F1F78A642AAB29</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>
+[PASS] 403 响应没有泄露私有文件内容 :: 响应仅为 S3 错误 XML，不含示例文件正文
+[PASS] 私有桶根路径匿名列出也被拒绝（HTTP 403） :: GET /id-cards/ -> HTTP 403
+
+RESULT: PASSED | passed=12 failed=0 requests=6
+EVIDENCE: 验证日志/verify-lab.json

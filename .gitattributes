@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.docx binary
+# Screenshot transcripts preserve intentional trailing spaces from UI text.
+截图/**/*.txt -whitespace

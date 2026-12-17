@@ -1,0 +1,23 @@
+name: minio-policy-lab-20261217
+
+services:
+  minio:
+    # 2026-12 社区已停止在 Docker Hub/Quay 免费发布官方镜像；使用 Chainguard 公开构建的
+    # MinIO RELEASE.2026-12-14T00-10-59Z，并用本次实测拉取的 digest 固定版本。
+    image: cgr.dev/chainguard/minio@sha256:3614fc2e165a6ac257b6481a0ce244522e3caeff331dae97ce80620cf1720486
+    container_name: minio-policy-lab-20261217
+    labels: {codex.task: minio-bucket-policy-20261217}
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    ports:
+      - "127.0.0.1:9000:9000"   # S3 API / public URL
+      - "127.0.0.1:9001:9001"   # MinIO Console
+    volumes:
+      - minio-data:/data
+    restart: unless-stopped
+
+volumes:
+  minio-data:
+    name: minio-policy-lab-20261217-data

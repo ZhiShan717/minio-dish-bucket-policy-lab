@@ -1,0 +1,23 @@
+### MinIO 存活探针 -> 200
+GET http://localhost:9000/minio/health/live
+
+### public 菜品图 1：直接匿名访问 -> 200 image/jpeg
+GET http://localhost:9000/dish-images/gongbao-chicken.jpg
+
+### public 菜品图 2：直接匿名访问 -> 200 image/jpeg
+GET http://localhost:9000/dish-images/mapo-tofu.jpg
+
+### public 桶列表 -> 200 XML（PUBLIC 预设允许 ListBucket）
+GET http://localhost:9000/dish-images/
+
+### private 示例证件文件：直接匿名访问 -> 403 AccessDenied
+GET http://localhost:9000/id-cards/sample-id-card.txt
+
+### private 桶根路径：直接匿名列目录 -> 403 AccessDenied
+GET http://localhost:9000/id-cards/
+
+### MinIO Console 登录页（浏览器）
+GET http://localhost:9001/login
+
+### MinIO Console 入口（浏览器，需登录）
+GET http://localhost:9001/browser

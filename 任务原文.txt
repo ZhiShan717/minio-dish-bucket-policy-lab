@@ -1,0 +1,13 @@
+题目原文（由任务原文1.png提取；原图 892×241）
+
+1.用 Docker Compose 部署 MinIO，登录控制台建一个 dish-images 桶，上传两张菜品图片，设置为 public 策略，然后用浏览器直接通过 URL（http://localhost:9000/dish-images/xxx.jpg）访问验证。把 compose 文件和操作截图提交 Git。
+
+2.再建一个 id-cards 桶设为 private，上传一个文件，验证直接用 URL 访问会被拒绝（403）。写 100 字说明：为什么菜品图用 public、身份证用 private？提交 Git。
+
+提交栏原文（由任务原文2.png提取；原图 846×415）
+
+MinIO 控制台建桶、上传图片与 public URL 访问验证截图（支持上传多张） *
+点击选择多张，或拖拽/粘贴多张截图
+
+private 桶直接访问被拒绝（403）截图（选交）
+点击选择多张，或拖拽/粘贴多张截图

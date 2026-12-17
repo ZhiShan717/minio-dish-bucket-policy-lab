@@ -1,0 +1,15 @@
+浏览器窗口：Microsoft Edge，直接访问第二个 public URL（窗口截图 1638×1034，含标签页/地址栏，图片由浏览器直接渲染）
+
+[标签页]
+mapo-tofu.jpg (1200×800)
+
+[地址栏]
+localhost:9000/dish-images/mapo-tofu.jpg
+
+[图片内文字]
+CAMPUS TAKEOUT  /  DISH
+仅作 MinIO 实验演示素材
+02
+麻婆豆腐
+MAPO TOFU · NUMBING & HOT
+经典川菜 · 示例菜品图

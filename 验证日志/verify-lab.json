@@ -1,0 +1,257 @@
+{
+  "task": "MinIO dish-images public / id-cards private",
+  "baseUrl": "http://127.0.0.1:9000",
+  "startedAt": "2026-12-17T14:44:59+08:00",
+  "status": "passed",
+  "finishedAt": "2026-12-17T14:45:00+08:00",
+  "passedChecks": 12,
+  "failedChecks": 0,
+  "checks": [
+    {
+      "name": "MinIO 存活探针 /minio/health/live 返回 HTTP 200",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "匿名 GET /dish-images/gongbao-chicken.jpg 返回 HTTP 200",
+      "passed": true,
+      "detail": "Content-Type=image/jpeg Content-Length=124643 ETag=\"2c5f2e241287b23d00249e70a6a6ba24\""
+    },
+    {
+      "name": "gongbao-chicken.jpg 的 Content-Type 是 image/jpeg",
+      "passed": true,
+      "detail": "image/jpeg"
+    },
+    {
+      "name": "gongbao-chicken.jpg 返回字节与本地原图完全一致（SHA-256）",
+      "passed": true,
+      "detail": "sha256=0225a5422e69eb2cc27787caa1e6b5ff7646ae4d5401efa6df5454137aa04b26 bytes=124643"
+    },
+    {
+      "name": "匿名 GET /dish-images/mapo-tofu.jpg 返回 HTTP 200",
+      "passed": true,
+      "detail": "Content-Type=image/jpeg Content-Length=108742 ETag=\"05c2414d5286c1267043f2f020d2c89f\""
+    },
+    {
+      "name": "mapo-tofu.jpg 的 Content-Type 是 image/jpeg",
+      "passed": true,
+      "detail": "image/jpeg"
+    },
+    {
+      "name": "mapo-tofu.jpg 返回字节与本地原图完全一致（SHA-256）",
+      "passed": true,
+      "detail": "sha256=a8594b0fdf3eecc8b5ac6c63bca291a25be16290eee2c974a02028471056f753 bytes=108742"
+    },
+    {
+      "name": "dish-images 的 public 策略允许匿名列出两个菜品对象",
+      "passed": true,
+      "detail": "ListBucketResult 包含 gongbao-chicken.jpg 与 mapo-tofu.jpg"
+    },
+    {
+      "name": "匿名 GET /id-cards/sample-id-card.txt 返回 HTTP 403",
+      "passed": true,
+      "detail": "Content-Type=application/xml bodyBytes=343"
+    },
+    {
+      "name": "403 响应是 S3 XML 的 AccessDenied",
+      "passed": true,
+      "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>sample-id-card.txt</Key><BucketName>id-cards</BucketName><Resource>/id-cards/sample-id-card.txt</Resource><RequestId>18F1F78A642AAB29</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>"
+    },
+    {
+      "name": "403 响应没有泄露私有文件内容",
+      "passed": true,
+      "detail": "响应仅为 S3 错误 XML，不含示例文件正文"
+    },
+    {
+      "name": "私有桶根路径匿名列出也被拒绝（HTTP 403）",
+      "passed": true,
+      "detail": "GET /id-cards/ -> HTTP 403"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 1,
+      "group": "health",
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/minio/health/live",
+      "status": 200,
+      "contentType": "",
+      "contentLength": "0",
+      "etag": null,
+      "lastModified": null,
+      "responseHeaders": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "0",
+        "Server": "MinIO",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Origin",
+        "X-Amz-Id-2": "dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8",
+        "X-Amz-Request-Id": "18F1F78A617FBDC4",
+        "X-Content-Type-Options": "nosniff",
+        "X-Xss-Protection": "1; mode=block",
+        "Date": "Thu, 17 Dec 2026 06:45:00 GMT",
+        "Connection": "close"
+      },
+      "bodyBytes": 0,
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "at": "2026-12-17T14:45:00.012+08:00"
+    },
+    {
+      "seq": 2,
+      "group": "public-object",
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/dish-images/gongbao-chicken.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "contentLength": "124643",
+      "etag": "\"2c5f2e241287b23d00249e70a6a6ba24\"",
+      "lastModified": "Thu, 17 Dec 2026 06:36:13 GMT",
+      "responseHeaders": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "124643",
+        "Content-Type": "image/jpeg",
+        "ETag": "\"2c5f2e241287b23d00249e70a6a6ba24\"",
+        "Last-Modified": "Thu, 17 Dec 2026 06:36:13 GMT",
+        "Server": "MinIO",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Accept-Encoding",
+        "X-Amz-Id-2": "dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8",
+        "X-Amz-Request-Id": "18F1F78A61B1BBEA",
+        "X-Content-Type-Options": "nosniff",
+        "X-Ratelimit-Limit": "1814",
+        "X-Ratelimit-Remaining": "1814",
+        "X-Xss-Protection": "1; mode=block",
+        "Date": "Thu, 17 Dec 2026 06:45:00 GMT",
+        "Connection": "close"
+      },
+      "bodyBytes": 124643,
+      "bodySha256": "0225a5422e69eb2cc27787caa1e6b5ff7646ae4d5401efa6df5454137aa04b26",
+      "at": "2026-12-17T14:45:00.017+08:00"
+    },
+    {
+      "seq": 3,
+      "group": "public-object",
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/dish-images/mapo-tofu.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "contentLength": "108742",
+      "etag": "\"05c2414d5286c1267043f2f020d2c89f\"",
+      "lastModified": "Thu, 17 Dec 2026 06:36:13 GMT",
+      "responseHeaders": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "108742",
+        "Content-Type": "image/jpeg",
+        "ETag": "\"05c2414d5286c1267043f2f020d2c89f\"",
+        "Last-Modified": "Thu, 17 Dec 2026 06:36:13 GMT",
+        "Server": "MinIO",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Accept-Encoding",
+        "X-Amz-Id-2": "dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8",
+        "X-Amz-Request-Id": "18F1F78A63498F8D",
+        "X-Content-Type-Options": "nosniff",
+        "X-Ratelimit-Limit": "1814",
+        "X-Ratelimit-Remaining": "1814",
+        "X-Xss-Protection": "1; mode=block",
+        "Date": "Thu, 17 Dec 2026 06:45:00 GMT",
+        "Connection": "close"
+      },
+      "bodyBytes": 108742,
+      "bodySha256": "a8594b0fdf3eecc8b5ac6c63bca291a25be16290eee2c974a02028471056f753",
+      "at": "2026-12-17T14:45:00.043+08:00"
+    },
+    {
+      "seq": 4,
+      "group": "public-list",
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/dish-images/",
+      "status": 200,
+      "contentType": "application/xml",
+      "contentLength": "901",
+      "etag": null,
+      "lastModified": null,
+      "responseHeaders": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "901",
+        "Content-Type": "application/xml",
+        "Server": "MinIO",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Accept-Encoding",
+        "X-Amz-Id-2": "dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8",
+        "X-Amz-Request-Id": "18F1F78A63FAD665",
+        "X-Content-Type-Options": "nosniff",
+        "X-Ratelimit-Limit": "1814",
+        "X-Ratelimit-Remaining": "1814",
+        "X-Xss-Protection": "1; mode=block",
+        "Date": "Thu, 17 Dec 2026 06:45:00 GMT",
+        "Connection": "close"
+      },
+      "bodyBytes": 901,
+      "bodySha256": "4f4bdf1b3e04566cb466766b38b4061f476323c740609c9198099dd8eca2fef9",
+      "at": "2026-12-17T14:45:00.054+08:00",
+      "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>dish-images</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>gongbao-chicken.jpg</Key><LastModified>2026-12-17T06:36:13.405Z</LastModified><ETag>&#34;2c5f2e241287b23d00249e70a6a6ba24&#34;</ETag><Size>124643</Size><Owner><ID>02d6176db174dc93cb1b899f7c6078f08654445fe8cf1b6ce98d8855f66bdbf4</ID><DisplayName>minio</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>mapo-tofu.jpg</Key><LastModified>2026-12-17T06:36:13.410Z</LastModified><ETag>&#34;05c2414d5286c1267043f2f020d2c89f&#34;</ETag><Size>108742</Size><Owner><ID>02d6176db174dc93cb1b899f7c6078f08654445fe8cf1b6ce98d8855f66bdbf4</ID><DisplayName>minio</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>"
+    },
+    {
+      "seq": 5,
+      "group": "private-object",
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/id-cards/sample-id-card.txt",
+      "status": 403,
+      "contentType": "application/xml",
+      "contentLength": "343",
+      "etag": null,
+      "lastModified": null,
+      "responseHeaders": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "343",
+        "Content-Type": "application/xml",
+        "Server": "MinIO",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Accept-Encoding",
+        "X-Amz-Id-2": "dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8",
+        "X-Amz-Request-Id": "18F1F78A642AAB29",
+        "X-Content-Type-Options": "nosniff",
+        "X-Ratelimit-Limit": "1814",
+        "X-Ratelimit-Remaining": "1814",
+        "X-Xss-Protection": "1; mode=block",
+        "Date": "Thu, 17 Dec 2026 06:45:00 GMT",
+        "Connection": "close"
+      },
+      "bodyBytes": 343,
+      "bodySha256": "19b88cba8cfc9d913036723d9e23a8bbcacd5ba10bdee35aec514fee694e0dda",
+      "at": "2026-12-17T14:45:00.057+08:00",
+      "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>sample-id-card.txt</Key><BucketName>id-cards</BucketName><Resource>/id-cards/sample-id-card.txt</Resource><RequestId>18F1F78A642AAB29</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>"
+    },
+    {
+      "seq": 6,
+      "group": "private-list",
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/id-cards/",
+      "status": 403,
+      "contentType": "application/xml",
+      "contentLength": "296",
+      "etag": null,
+      "lastModified": null,
+      "responseHeaders": {
+        "Accept-Ranges": "bytes",
+        "Content-Length": "296",
+        "Content-Type": "application/xml",
+        "Server": "MinIO",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Vary": "Accept-Encoding",
+        "X-Amz-Id-2": "dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8",
+        "X-Amz-Request-Id": "18F1F78A64C3EA4F",
+        "X-Content-Type-Options": "nosniff",
+        "X-Ratelimit-Limit": "1814",
+        "X-Ratelimit-Remaining": "1814",
+        "X-Xss-Protection": "1; mode=block",
+        "Date": "Thu, 17 Dec 2026 06:45:00 GMT",
+        "Connection": "close"
+      },
+      "bodyBytes": 296,
+      "bodySha256": "0048d34868243380da57b057d83497da96fb1abe9890bb9904c70efd51b9eb65",
+      "at": "2026-12-17T14:45:00.066+08:00",
+      "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><BucketName>id-cards</BucketName><Resource>/id-cards/</Resource><RequestId>18F1F78A64C3EA4F</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>"
+    }
+  ]
+}

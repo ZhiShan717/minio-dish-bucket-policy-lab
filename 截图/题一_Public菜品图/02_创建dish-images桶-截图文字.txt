@@ -1,0 +1,21 @@
+页面：http://localhost:9001/browser（MinIO Console - Object Browser；创建第一个桶时的 Create Bucket 弹窗，Playwright 截图 1600×900）
+
+[侧边栏]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Documentation
+License
+Sign Out
+
+[主区域（弹窗下方背景）]
+Object Browser
+Buckets
+MinIO uses buckets to organize objects. A bucket is similar to a folder or directory in a filesystem, where each bucket can hold an arbitrary number of objects.
+To get started, Create a Bucket.
+
+[Create Bucket 弹窗]
+Create Bucket
+Bucket Name*
+dish-images
+Clear
+Create Bucket

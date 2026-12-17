@@ -1,0 +1,26 @@
+页面：http://localhost:9001/browser/id-cards（上传私有示例文件后；Playwright 截图 1600×900）
+
+[左侧导航]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+id-cards
+Documentation
+License
+Sign Out
+
+[主区域]
+Object Browser
+Start typing to filter objects in the bucket
+id-cards
+Created on: Thu, Dec 17 2026 14:41:00 (GMT+8)
+Access: PRIVATE
+Rewind
+Refresh
+Upload
+id-cards
+Create new path
+Name                  Last Modified       Size
+sample-id-card.txt    Today, 14:41        230.0 B

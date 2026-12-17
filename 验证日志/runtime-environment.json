@@ -1,0 +1,63 @@
+{
+  "capturedAt": "2026-12-17T14:46:00+08:00",
+  "task": "MinIO Docker Compose: dish-images public / id-cards private",
+  "result": "PASS",
+  "windows": {
+    "caption": "Microsoft Windows 11 家庭版 中文版",
+    "version": "Microsoft Windows NT 10.0.26200.0"
+  },
+  "wsl": {
+    "distro": "Ubuntu 26.04 LTS",
+    "kernel": "Linux 6.18.33.2-microsoft-standard-WSL2 x86_64",
+    "python": "3.14.4"
+  },
+  "docker": {
+    "version": "29.1.3, build 29.1.3-0ubuntu4.1",
+    "compose": "2.40.3+ds1-0ubuntu1"
+  },
+  "browser": {
+    "engine": "Microsoft Edge 159.0.4402.55",
+    "consoleScreenshots": "Playwright (playwright-core 1.66.0) headless Edge: 1600x900 page screenshots",
+    "urlScreenshots": "Visible lab-only Edge profiles launched at the target URL: 1638x1034 window screenshots including address bar"
+  },
+  "minio": {
+    "serverVersion": "RELEASE.2026-12-14T00-10-59Z (go1.27.5 linux/amd64)",
+    "commitId": "a268815dcb39a2c7961d74b5774c688471eb8f2e",
+    "image": "cgr.dev/chainguard/minio@sha256:3614fc2e165a6ac257b6481a0ce244522e3caeff331dae97ce80620cf1720486",
+    "imageId": "sha256:3614fc2e165a6ac257b6481a0ce244522e3caeff331dae97ce80620cf1720486",
+    "imageBuiltAt": "2026-12-16T13:46:44Z",
+    "imageSourceNote": "截至 2026-12，MinIO 不再在 Docker Hub/Quay 免费发布官方社区镜像；改用 Chainguard 公开构建的 MinIO 镜像，按实测 digest 固定。",
+    "container": "minio-policy-lab-20261217",
+    "composeProject": "minio-policy-lab-20261217",
+    "apiPort": 9000,
+    "consolePort": 9001,
+    "consoleUrl": "http://localhost:9001",
+    "apiUrl": "http://localhost:9000",
+    "rootUser": "minioadmin",
+    "rootPasswordNote": "demo-only default in docker-compose.yml (minioadmin123); service is bound to 127.0.0.1",
+    "volume": "minio-policy-lab-20261217-data"
+  },
+  "buckets": {
+    "dish-images": {
+      "access": "PUBLIC",
+      "objects": 2,
+      "size": 233385,
+      "createdAt": "2026-12-17T06:34:50Z",
+      "objectsKeys": ["gongbao-chicken.jpg", "mapo-tofu.jpg"]
+    },
+    "id-cards": {
+      "access": "PRIVATE",
+      "objects": 1,
+      "size": 230,
+      "createdAt": "2026-12-17T06:41:00Z",
+      "objectsKeys": ["sample-id-card.txt"]
+    }
+  },
+  "verification": {
+    "file": "验证日志/verify-lab.json",
+    "status": "passed",
+    "passedChecks": 12,
+    "failedChecks": 0,
+    "httpRecords": 6
+  }
+}

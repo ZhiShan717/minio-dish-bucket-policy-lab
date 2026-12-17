@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-12-17T06:45:10.282Z",
+  "consoleState": {
+    "dish-images": {
+      "access": "PUBLIC",
+      "objects": 2,
+      "size": 233385,
+      "creation_date": "2026-12-17T06:34:50Z",
+      "name": "dish-images"
+    },
+    "id-cards": {
+      "access": "PRIVATE",
+      "objects": 1,
+      "size": 230,
+      "creation_date": "2026-12-17T06:41:00Z",
+      "name": "id-cards"
+    }
+  },
+  "bucketPolicies": {
+    "dish-images": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": [
+              "*"
+            ]
+          },
+          "Action": [
+            "s3:GetBucketLocation"
+          ],
+          "Resource": [
+            "arn:aws:s3:::dish-images"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": [
+              "*"
+            ]
+          },
+          "Action": [
+            "s3:ListBucket"
+          ],
+          "Resource": [
+            "arn:aws:s3:::dish-images"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": [
+              "*"
+            ]
+          },
+          "Action": [
+            "s3:ListBucketMultipartUploads"
+          ],
+          "Resource": [
+            "arn:aws:s3:::dish-images"
+          ]
+        },
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": [
+              "*"
+            ]
+          },
+          "Action": [
+            "s3:AbortMultipartUpload",
+            "s3:DeleteObject",
+            "s3:GetObject",
+            "s3:ListMultipartUploadParts",
+            "s3:PutObject"
+          ],
+          "Resource": [
+            "arn:aws:s3:::dish-images/*"
+          ]
+        }
+      ]
+    },
+    "id-cards": {
+      "error": "NoSuchBucketPolicy",
+      "message": "The bucket policy does not exist"
+    }
+  }
+}

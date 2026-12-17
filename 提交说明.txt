@@ -1,0 +1,36 @@
+本次作业提交说明
+
+Git 仓库：https://github.com/ZhiShan717/minio-dish-bucket-policy-lab（main 分支，public）
+整体报告：MinIO对象存储与桶策略实验报告.docx
+核心提交内容：docker-compose.yml、config/dish-images-public-policy.json、assets/（两张菜品图与虚构私有示例文件）、scripts/verify_lab.py、README.md、100字说明.txt
+题目原图及文字提取：任务原文1.png、任务原文2.png、任务原文.txt
+全部截图与逐图文字：截图目录（9 张 PNG，每张同目录有同名“-截图文字.txt”），汇总见 截图文字汇总.txt
+真实证据：验证日志/verify-lab.json、验证日志/验证摘要.txt、验证日志/policy-and-console-state.json 等
+
+提交栏对应截图（建议按顺序上传）：
+1）MinIO 控制台建桶、上传图片与 public URL 访问验证截图（必交，可多张）：
+   - 截图/题一_Public菜品图/02_创建dish-images桶.png
+   - 截图/题一_Public菜品图/03_上传两张菜品图片.png
+   - 截图/题一_Public菜品图/04_dish-images桶_PUBLIC与对象.png
+   - 截图/题一_Public菜品图/05_Public_URL_宫保鸡丁.png
+   - 截图/题一_Public菜品图/06_Public_URL_麻婆豆腐.png
+   （01_MinIO控制台登录页.png 可一并上传；07_创建id-cards桶.png、08_id-cards桶_PRIVATE与对象.png 可作补充）
+2）private 桶直接访问被拒绝（403）截图（选交）：
+   - 截图/题二_Private证件文件/09_Private_URL_403.png
+   （07_创建id-cards桶.png、08_id-cards桶_PRIVATE与对象.png 可作补充）
+
+实测摘要：
+- 已用 Docker Compose 部署 MinIO（RELEASE.2026-12-14T00-10-59Z；Chainguard cgr.dev/chainguard/minio 公开构建镜像，按 digest 固定）。
+- Console 实际创建 dish-images、id-cards；dish-images 上传 gongbao-chicken.jpg、mapo-tofu.jpg 两张菜品图。
+- dish-images 应用 public 策略后 Console 显示 Access: PUBLIC、2 Objects；匿名直接访问两张图的 URL 均 HTTP 200 image/jpeg，字节 SHA-256 与本地原图完全一致。
+- id-cards 无 bucket policy，Console 显示 Access: PRIVATE、1 Object；匿名直接访问 sample-id-card.txt 的 URL 返回 HTTP 403 AccessDenied，响应不含文件正文。
+- verify_lab.py：12 条断言全部 PASS，0 失败，6 条匿名 HTTP 记录。
+
+说明：
+- 2026-12 的社区版 Console 已移除旧版 Access Policy 菜单，所以 public 策略通过 S3 PutBucketPolicy（AWS SDK，实际 endpoint http://localhost:9000）应用；Console 页面/接口实际显示 Access: PUBLIC，策略原文在 config 中。
+- Console 的 PUBLIC 预设实际是公开读写策略，包含匿名写入/删除；本实验仅用于绑定 127.0.0.1 的临时本地容器，验证后已删除。生产环境应改为自定义只读（仅 s3:GetObject）策略。
+- 两张菜品图为本实验自制演示插图；sample-id-card.txt 是标注 DEMO ONLY 的虚构文本，不含真实个人信息。
+
+提交记录.txt（不纳入 Git）列出最终提交哈希和远程核验结果；完整归档见同目录上一级的“MinIO对象存储与桶策略作业提交.zip”。
+
+运行验证完成后已清理本次创建的 MinIO 容器、网络、数据卷、镜像、临时浏览器 profile、.runtime 工具与脚本、裁剪/草稿等中间产物；保留源代码/配置、素材、README、Word 报告、验证日志、9 张截图及逐图文字转录。

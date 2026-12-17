@@ -1,0 +1,40 @@
+name: minio-policy-lab-20261217
+services:
+  minio:
+    command:
+      - server
+      - /data
+      - --console-address
+      - :9001
+    container_name: minio-policy-lab-20261217
+    environment:
+      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_ROOT_USER: minioadmin
+    image: cgr.dev/chainguard/minio@sha256:3614fc2e165a6ac257b6481a0ce244522e3caeff331dae97ce80620cf1720486
+    labels:
+      codex.task: minio-bucket-policy-20261217
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 9000
+        published: "9000"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 9001
+        published: "9001"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: minio-data
+        target: /data
+        volume: {}
+networks:
+  default:
+    name: minio-policy-lab-20261217_default
+volumes:
+  minio-data:
+    name: minio-policy-lab-20261217-data

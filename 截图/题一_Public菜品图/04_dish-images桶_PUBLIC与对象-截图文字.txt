@@ -1,0 +1,28 @@
+页面：http://localhost:9001/browser/dish-images（政策生效后刷新；Playwright 截图 1600×900）
+
+[左侧导航]
+MINIO OBJECT STORE — Community Edition
+Create Bucket
+Filter Buckets
+Buckets
+dish-images
+id-cards
+Documentation
+License
+Sign Out
+
+[主区域]
+Object Browser
+Start typing to filter objects in the bucket
+dish-images
+Created on: Thu, Dec 17 2026 14:34:50 (GMT+8)
+Access: PUBLIC
+227.9 KiB - 2 Objects
+Rewind
+Refresh
+Upload
+dish-images
+Create new path
+Name                  Last Modified       Size
+gongbao-chicken.jpg   Today, 14:36        121.7 KiB
+mapo-tofu.jpg         Today, 14:36        106.2 KiB
